@@ -1,0 +1,13 @@
+ASTRA Calculator — quick cloud build
+
+1) Create a GitHub repository.
+2) Upload all files and folders from this ZIP to the repository root.
+3) Open Actions -> Build ASTRA Calculator -> Run workflow.
+4) Wait for the run to finish.
+5) Download ASTRA-Calculator-Android-APK from Artifacts.
+6) Unzip the downloaded artifact and install the .apk on your Android phone.
+
+The same workflow also creates ASTRA-Calculator-Windows-EXE.
+
+Android build: ARM64 / arm64-v8a / min API 26.
+Application ID: com.astralab.calculator

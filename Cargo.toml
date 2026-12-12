@@ -1,0 +1,53 @@
+[package]
+name = "wincalc-rust"
+version = "0.2.0"
+edition = "2021"
+build = "build.rs"
+default-run = "wincalc-rust"
+
+[lib]
+name = "wincalc_rust"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "wincalc-rust"
+path = "src/main.rs"
+
+[dependencies]
+slint = { version = "1.19.1", features = ["renderer-software", "backend-android-activity-06"] }
+
+[build-dependencies]
+slint-build = "1.19.1"
+
+[package.metadata.android]
+package = "com.astralab.calculator"
+build_targets = ["aarch64-linux-android"]
+apk_name = "ASTRA-Calculator"
+
+[package.metadata.android.sdk]
+min_sdk_version = 26
+target_sdk_version = 35
+max_sdk_version = 35
+
+[package.metadata.android.application]
+label = "ASTRA Calculator"
+
+[[package.metadata.android.application.activity]]
+name = "android.app.NativeActivity"
+exported = true
+config_changes = "orientation|keyboardHidden|screenSize"
+
+[[package.metadata.android.application.activity.meta_data]]
+name = "android.app.lib_name"
+value = "wincalc_rust"
+
+[[package.metadata.android.application.activity.intent_filter]]
+actions = ["android.intent.action.MAIN"]
+categories = ["android.intent.category.LAUNCHER"]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

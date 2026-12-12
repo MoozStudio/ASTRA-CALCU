@@ -1,0 +1,135 @@
+component CalcKey inherits Rectangle {
+    in property <string> label;
+    in property <color> fill: #252b3a;
+    in property <color> ink: #f4f6fb;
+    in property <length> font-size: 21px;
+    callback tapped();
+    background: fill;
+    height: 64px;
+    border-radius: 15px;
+    border-width: 1px;
+    border-color: #ffffff12;
+    animate background { duration: 110ms; }
+    Text {
+        text: root.label;
+        color: root.ink;
+        font-size: root.font-size;
+        font-weight: 600;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    TouchArea {
+        clicked => { root.tapped(); }
+        pressed => { root.background = #46516a; }
+        released => { root.background = root.fill; }
+    }
+}
+
+export component MainWindow inherits Window {
+    title: "Astra Calculator";
+    width: 410px;
+    height: 760px;
+    min-width: 320px;
+    min-height: 600px;
+    background: #101522;
+    in-out property <string> display: "0";
+    in-out property <string> expression: "Точный расчёт. Чистый интерфейс.";
+    callback key-pressed(string);
+
+    Rectangle {
+        background: #101522;
+        Rectangle {
+            x: -110px; y: -160px; width: 330px; height: 330px;
+            border-radius: 165px; background: #526ee51c;
+        }
+        Rectangle {
+            x: parent.width - 190px; y: 210px; width: 290px; height: 290px;
+            border-radius: 145px; background: #16b8a414;
+        }
+        VerticalLayout {
+            padding: 22px;
+            spacing: 14px;
+            HorizontalLayout {
+                height: 42px;
+                Image { source: @image-url("../assets/calc.svg"); width: 30px; height: 30px; }
+                Text { text: "ASTRA"; color: #f3f5fb; font-size: 16px; font-weight: 700; vertical-alignment: center; }
+                Text { text: "CALCULATOR"; color: #8994aa; font-size: 10px; letter-spacing: 2px; vertical-alignment: center; }
+                Rectangle { background: transparent; }
+                Image { source: @image-url("../assets/spark.svg"); width: 22px; height: 22px; }
+            }
+            Rectangle {
+                height: 190px;
+                background: #1b2232e8;
+                border-radius: 24px;
+                border-width: 1px;
+                border-color: #ffffff18;
+                VerticalLayout {
+                    padding: 20px;
+                    spacing: 8px;
+                    Text {
+                        text: root.expression;
+                        color: #98a4ba;
+                        font-size: 14px;
+                        horizontal-alignment: right;
+                        vertical-alignment: center;
+                        overflow: elide;
+                    }
+                    Rectangle { background: transparent; }
+                    Text {
+                        text: root.display;
+                        color: #f7f8fc;
+                        font-size: 46px;
+                        font-weight: 300;
+                        horizontal-alignment: right;
+                        vertical-alignment: center;
+                        overflow: elide;
+                    }
+                    HorizontalLayout {
+                        Image { source: @image-url("../assets/check.svg"); width: 14px; height: 14px; }
+                        Text { text: "Результат обновляется мгновенно"; color: #7e8ba4; font-size: 10px; vertical-alignment: center; }
+                        Rectangle { background: transparent; }
+                    }
+                }
+            }
+            GridLayout {
+                spacing: 9px;
+                Row {
+                    CalcKey { label: "AC"; fill: #34415b; ink: #a9c5ff; tapped => { root.key-pressed("AC"); } }
+                    CalcKey { label: "±"; fill: #293448; tapped => { root.key-pressed("±"); } }
+                    CalcKey { label: "%"; fill: #293448; tapped => { root.key-pressed("%"); } }
+                    CalcKey { label: "÷"; fill: #354c7b; ink: #dce8ff; tapped => { root.key-pressed("/"); } }
+                }
+                Row {
+                    CalcKey { label: "7"; tapped => { root.key-pressed("7"); } }
+                    CalcKey { label: "8"; tapped => { root.key-pressed("8"); } }
+                    CalcKey { label: "9"; tapped => { root.key-pressed("9"); } }
+                    CalcKey { label: "×"; fill: #354c7b; ink: #dce8ff; tapped => { root.key-pressed("*"); } }
+                }
+                Row {
+                    CalcKey { label: "4"; tapped => { root.key-pressed("4"); } }
+                    CalcKey { label: "5"; tapped => { root.key-pressed("5"); } }
+                    CalcKey { label: "6"; tapped => { root.key-pressed("6"); } }
+                    CalcKey { label: "−"; fill: #354c7b; ink: #dce8ff; tapped => { root.key-pressed("-"); } }
+                }
+                Row {
+                    CalcKey { label: "1"; tapped => { root.key-pressed("1"); } }
+                    CalcKey { label: "2"; tapped => { root.key-pressed("2"); } }
+                    CalcKey { label: "3"; tapped => { root.key-pressed("3"); } }
+                    CalcKey { label: "+"; fill: #354c7b; ink: #dce8ff; tapped => { root.key-pressed("+"); } }
+                }
+                Row {
+                    CalcKey { label: "⌫"; fill: #293448; tapped => { root.key-pressed("⌫"); } }
+                    CalcKey { label: "0"; tapped => { root.key-pressed("0"); } }
+                    CalcKey { label: "."; tapped => { root.key-pressed("."); } }
+                    CalcKey { label: "="; fill: #5279e8; ink: #ffffff; font-size: 25px; tapped => { root.key-pressed("="); } }
+                }
+            }
+            Rectangle { background: transparent; }
+            HorizontalLayout {
+                alignment: center;
+                Image { source: @image-url("../assets/shield.svg"); width: 13px; height: 13px; }
+                Text { text: "OFFLINE  •  БЕЗ РЕКЛАМЫ  •  ASTRA LAB"; color: #69758b; font-size: 9px; letter-spacing: 1px; vertical-alignment: center; }
+            }
+        }
+    }
+}
